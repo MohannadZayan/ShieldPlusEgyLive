@@ -16,14 +16,14 @@ export const generateStaticParams = localeParams;
 
 const COPY = {
   en: {
-    title: "Car Washing & Detailing — from 200 EGP",
+    title: "Car Washing & Detailing — from 300 EGP",
     description:
-      "Exterior wash with German Koch-Chemie nano shampoo, interior with Nano Bright. Wash with graphene wax 300 EGP, without wax 200 EGP, at ShieldPlusEGY in Dokki, Giza.",
+      "Exterior wash with German Koch-Chemie nano shampoo, interior with Nano Bright. Wash with graphene wax 400 EGP, without wax 300 EGP, at ShieldPlusEGY in Dokki, Giza.",
   },
   ar: {
-    title: "غسيل وتنظيف السيارات — يبدأ من ٢٠٠ ج.م",
+    title: "غسيل وتنظيف السيارات — يبدأ من ٣٠٠ ج.م",
     description:
-      "غسيل خارجي بشامبو نانو ألماني من كوخ-كيمي، وتنظيف داخلي بنانو برايت. غسيل مع واكس جرافين ٣٠٠ ج.م، وبدون واكس ٢٠٠ ج.م، في شيلد بلس بالدقي، الجيزة.",
+      "غسيل خارجي بشامبو نانو ألماني من كوخ-كيمي، وتنظيف داخلي بنانو برايت. غسيل مع واكس جرافين ٤٠٠ ج.م، وبدون واكس ٣٠٠ ج.م، في شيلد بلس بالدقي، الجيزة.",
   },
 } as const;
 

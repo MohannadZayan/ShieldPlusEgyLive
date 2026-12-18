@@ -8,7 +8,7 @@ Giza and Nasr City, Cairo. Live at **https://shieldplusegy.com**.
 
 The site exists to let a customer:
 
-- explore the eight paint protection films and compare them honestly;
+- explore the seven paint protection films and compare them honestly;
 - understand thermal insulation, graphene, polishing and washing;
 - see real prices and warranties before they call;
 - reach the business on WhatsApp in one tap.
@@ -50,8 +50,8 @@ src/
     [locale]/                  ← the root layout lives here (html/body/dir)
       layout.tsx               fonts, metadata, LocalBusiness JSON-LD, chrome
       page.tsx                 home
-      ppf/page.tsx             eight films + comparison + request form
-      thermal-insulation/      Eagle CM8060+
+      ppf/page.tsx             seven films + comparison + request form
+      thermal-insulation/      Eagle CM8060+ & Shield Pro window tint
       graphene/                Adams Graphene Advance (quote-only)
       polishing/               2,500 EGP surface treatment
       washing/                 wash tiers + products used
@@ -127,42 +127,39 @@ Open Graph and the sitemap.
 **`src/lib/catalog.ts`.** Prices, warranties, thicknesses and specifications live
 here and nowhere else.
 
-### Eight films
+### Seven films
 
-`FILMS` holds eight products: Pro Tech 5 Year, Pro Tech 7 Year, Royal, Shield Pro
-Prime, Shield Pro Ultra, Dino Stek, Scotch Guard and Hexis.
+`FILMS` holds seven products in ascending price order: Pro Tech 5 Year, Pro Tech 7
+Year, Royal, Shield Pro Prime, Pro Tech 10 Year, Shield Pro Ultra and Hexis.
 
 Shield Pro Prime and Shield Pro Ultra are both American, Gulf-specification and
-nano-ceramic, both with a 10-year warranty — Ultra additionally has self-healing;
-Prime does not. Neither has a client-supplied thickness, so `thickness` stays `null`
-for both. Neither has a confirmed anti-yellowing claim, so `antiYellowing` stays
-`false` for both — do not set it `true` without client confirmation.
+nano-ceramic, both with a 10-year warranty — Ultra additionally has self-healing and
+PCU Technology; Prime does not. Neither has a client-supplied thickness, so `thickness`
+stays `null` for both. Neither has a confirmed anti-yellowing claim, so `antiYellowing`
+stays `false` for both — do not set it `true` without client confirmation.
 
-**Scotch Guard is the one entry with manufacturer-sourced data rather than
-client-supplied data.** Its thickness (200 µm / 8 mil), self-healing and
-anti-yellowing come from 3M's published specs for Scotchgard™ PPF Pro Series, and the
-reasoning is documented inline on the entry. Two fields are deliberately left unset:
+Pro Tech 10 Year is the premium tier of the Pro Tech line — 10-year warranty, PCU
+Technology, 60,000 EGP. Thickness was not supplied by the client so stays `null`.
 
-- `nanoCeramic: false` — 3M Scotchgard uses a urethane clear coat, **not** a ceramic
-  topcoat. 3M sells ceramic coating separately, to go *over* the film. Setting this
-  true would be a fabricated technical claim.
-- `warrantyYears: null` — 3M's 10-year warranty requires a **3M Certified Installer**.
-  That has not been confirmed for this business, so publishing it could promise cover
-  the client cannot honour.
+Royal now carries a 10-year warranty and is priced at 50,000 EGP.
 
-It also assumes the client stocks the Pro Series variant; other Scotchgard variants
-differ in thickness. Confirm with the client and correct `thickness` if not.
+Each film has an `image` field pointing to a brand logo in `public/media/` (e.g.
+`/media/brand-protech.png`). Four brand logos cover all seven films: Pro Tech (×3),
+Royal (×1), Shield Pro (×2), Hexis (×1).
 
-Because Scotch Guard is not nano-ceramic, site copy must not claim that *every* film
-is self-healing/nano-ceramic/anti-yellowing, or that every film carries a warranty.
-That wording was removed for exactly this reason; do not reintroduce it.
+### Window tint — Shield Pro
+
+`WINDOW_TINT` in `catalog.ts` is the Shield Pro window tint product, shown on the
+thermal insulation page alongside the Eagle CM8060+. 10-year warranty, 12,000 EGP.
+The client positions this as the first window tint with a 10-year warranty in the
+Middle East.
 
 ### The `null` rule
 
 A field the client never supplied is `null`, and renders as an em dash (**—**).
 
 > **Never replace a `null` with a guess, an estimate, or an "industry typical" value.**
-> Royal has no supplied warranty. Adams Graphene Advance has no supplied price.
+> Adams Graphene Advance has no supplied price.
 > Those gaps are deliberate and must stay visible.
 
 `priceEGP: null` also switches that product's CTA from *Request an Appointment* to
@@ -224,13 +221,11 @@ from the new clip.**
 > GStreamer/`ffmpeg` frame dumps do not. Rotate an extracted frame −90° before using it
 > as a poster, or it will be sideways.
 
-**Film product cards are deliberately image-free.** No verified manufacturer photography
-was supplied for Pro Tech, Royal, Shield Pro, Hexis, Dino Stek, Eagle or Adams. Rather than
-pass a generic automotive photo off as a named product's image, the cards are
-typographic and spec-led.
-
-If the client supplies real product images later, add them per-product and keep the
-alt text specific. **Do not** attach a generic car photo to a named product.
+**Film product cards show brand logos** supplied by the client. Four logos cover all
+seven films: `brand-protech.png`, `brand-royal.png`, `brand-shield-pro.png` and
+`brand-hexis.png` in `public/media/`. The `image` field on each `Film` entry in
+`catalog.ts` controls which logo appears. If the client supplies real product
+photography later, update the `image` path per-product and keep the alt text specific.
 
 ## 8. How appointment and quote requests work
 
@@ -372,12 +367,11 @@ If a value is unknown, render **—** and tell the client it is outstanding.
 - [ ] Confirmation that **+20 128 122 0433** is voice-only or also WhatsApp
 - [ ] Exact Google Maps pin for the **Dokki** branch (its link is still a search query,
       not a place ID). Nasr City has a real pin.
-- [ ] Verified product photography for the eight films, Eagle and Adams
+- [x] ~~Brand logos for the seven films~~ — four logos supplied and wired up
+- [x] ~~Royal's warranty period~~ — 10 years, confirmed
 - [ ] A price for Adams Graphene Advance, if it should be published
-- [ ] Royal's warranty period, if one exists
-- [ ] Scotch Guard's warranty, thickness and film features — currently all em dashes
-- [ ] Shield Pro Prime / Ultra thickness, and whether either carries an
-      anti-yellowing warranty — currently all em dashes / unset
+- [ ] Shield Pro Prime / Ultra / Pro Tech 10 Year thickness, and whether Shield Pro
+      carries an anti-yellowing warranty — currently em dashes / unset
 - [ ] Confirm whether `wax-application.mp4` shows waxing or graphene being applied:
       it was filmed on the same car, in the same session, as `graphene-bottle.mp4`
 - [ ] Real customer reviews, if the client wants a reviews section

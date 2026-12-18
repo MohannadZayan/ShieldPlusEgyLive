@@ -80,11 +80,11 @@ export const DICT = {
     services: {
       eyebrow: "What We Do",
       title: "Protection, applied properly.",
-      body: "Eight paint protection films, ceramic thermal insulation, graphene coating, surface polishing and full detailing — fitted at our Dokki and Nasr City branches.",
+      body: "Seven paint protection films, ceramic thermal insulation, graphene coating, surface polishing and full detailing — fitted at our Dokki and Nasr City branches.",
       ppfDesc:
-        "Eight film options, from value choices to American and original French.",
+        "Seven film options, from value choices to American and original French.",
       thermalDesc:
-        "Eagle CM8060+ Ceramic Plus thermal insulation film, American original, with a 5-year warranty.",
+        "Eagle CM8060+ and Shield Pro window tint — including the first 10-year warranty tint in the Middle East.",
       grapheneDesc:
         "Adams Graphene Advance, American, backed by a 9-year warranty.",
       polishingDesc:
@@ -95,11 +95,11 @@ export const DICT = {
 
     ppf: {
       eyebrow: "Paint Protection Film",
-      title: "Eight films. One honest comparison.",
+      title: "Seven films. One honest comparison.",
       body: "What separates these films is origin, thickness, warranty and price. Compare them side by side below and pick what fits your car and your budget.",
-      compareTitle: "Compare all eight films",
+      compareTitle: "Compare all seven films",
       compareBody:
-        "Scroll the table sideways on mobile, or open a card to see the full specification.",
+        "Each film's key specs at a glance. Tap any film on mobile for the full breakdown.",
       tableCaption: "Paint protection film comparison — price, warranty, thickness and features",
       noteTitle: "A note on choosing",
       noteBody:
@@ -108,8 +108,8 @@ export const DICT = {
 
     thermal: {
       eyebrow: "Thermal Insulation",
-      title: "Eagle CM8060+",
-      body: "Thermal insulation film is not paint protection film. It goes on the glass, not the paint, and its job is to cut the heat coming into your cabin. We fit the American original Eagle CM8060+ in Ceramic Plus grade.",
+      title: "Eagle CM8060+ & Shield Pro",
+      body: "Window tint is not paint protection film. It goes on the glass, not the paint, and its job is to cut the heat coming into your cabin. We fit the American original Eagle CM8060+ in Ceramic Plus grade, and Shield Pro — the first window tint with a 10-year warranty in the Middle East.",
       distinctionTitle: "Not the same as PPF",
       distinctionBody:
         "Paint protection film protects your bodywork from stones, scratches and sun. Thermal insulation film goes on your windows to reduce heat. Many customers take both.",
@@ -159,7 +159,7 @@ export const DICT = {
       p1Title: "Real prices, published",
       p1Body:
         "Our film prices are on this page. No 'call for pricing' games — you know the number before you come in.",
-      p2Title: "Eight films, no pressure",
+      p2Title: "Seven films, no pressure",
       p2Body:
         "We stock value options and premium options. We'll tell you the difference and let you choose.",
       p3Title: "Warranty in writing",
@@ -280,9 +280,9 @@ export const DICT = {
     services: {
       eyebrow: "بنعمل إيه",
       title: "حماية متركّبة صح.",
-      body: "ثمانية أفلام لحماية الطلاء، وعزل حراري سيراميك، وطبقة جرافين، وتلميع للسطح، وغسيل وتنظيف كامل — في فرعي الدقي ومدينة نصر.",
-      ppfDesc: "ثمانية اختيارات، من الاقتصادي للأمريكي والفرنسي الأصلي.",
-      thermalDesc: "فيلم عزل حراري إيجل CM8060+ سيراميك بلس، أمريكي أصلي، بضمان ٥ سنوات.",
+      body: "سبعة أفلام لحماية الطلاء، وعزل حراري سيراميك، وطبقة جرافين، وتلميع للسطح، وغسيل وتنظيف كامل — في فرعي الدقي ومدينة نصر.",
+      ppfDesc: "سبعة اختيارات، من الاقتصادي للأمريكي والفرنسي الأصلي.",
+      thermalDesc: "عزل حراري إيجل CM8060+ وتظليل شيلد برو — أول تظليل بضمان ١٠ سنوات في الشرق الأوسط.",
       grapheneDesc: "آدامز جرافين أدفانس، أمريكي، بضمان ٩ سنوات.",
       polishingDesc: "علاج للسطح مش مجرد لمعة بتروح بعد كام غسلة. بيرجّع السطح قبل ما تحميه.",
       washingDesc: "شامبو نانو ألماني من كوخ-كيمي من بره، ونانو برايت من جوه، مع واكس جرافين اختياري.",
@@ -290,10 +290,10 @@ export const DICT = {
 
     ppf: {
       eyebrow: "أفلام حماية الطلاء",
-      title: "ثمانية أفلام. مقارنة واضحة.",
+      title: "سبعة أفلام. مقارنة واضحة.",
       body: "اللي بيفرق بين الأفلام دي هو المنشأ والسماكة والضمان والسعر. قارن بينهم تحت واختار اللي يناسب عربيتك وميزانيتك.",
-      compareTitle: "قارن الثمانية أفلام",
-      compareBody: "على الموبايل اسحب الجدول جنب، أو افتح الكارت علشان تشوف المواصفات كاملة.",
+      compareTitle: "قارن السبعة أفلام",
+      compareBody: "مواصفات كل فيلم في نظرة واحدة. على الموبايل اضغط على أي فيلم للتفاصيل الكاملة.",
       tableCaption: "مقارنة أفلام حماية الطلاء — السعر والضمان والسماكة والمميزات",
       noteTitle: "ملاحظة عن الاختيار",
       noteBody:
@@ -302,8 +302,8 @@ export const DICT = {
 
     thermal: {
       eyebrow: "العزل الحراري",
-      title: "إيجل CM8060+",
-      body: "فيلم العزل الحراري مش فيلم حماية الطلاء. ده بيتركّب على الزجاج مش على الدهان، وشغلته إنه يقلّل الحرارة الداخلة للكابينة. إحنا بنركّب إيجل CM8060+ الأمريكي الأصلي بدرجة سيراميك بلس.",
+      title: "إيجل CM8060+ وشيلد برو",
+      body: "التظليل مش فيلم حماية الطلاء. ده بيتركّب على الزجاج مش على الدهان، وشغلته إنه يقلّل الحرارة الداخلة للكابينة. إحنا بنركّب إيجل CM8060+ الأمريكي الأصلي بدرجة سيراميك بلس، وشيلد برو — أول تظليل بضمان ١٠ سنوات في الشرق الأوسط.",
       distinctionTitle: "مش نفس حماية الطلاء",
       distinctionBody:
         "فيلم حماية الطلاء بيحمي بودي العربية من الزلط والخدوش والشمس. فيلم العزل الحراري بيتركّب على الشبابيك علشان يقلّل الحرارة. كتير من عملائنا بياخدوا الاتنين.",
@@ -348,7 +348,7 @@ export const DICT = {
       title: "إجابات واضحة، وتركيب مظبوط.",
       p1Title: "أسعار حقيقية ومعلنة",
       p1Body: "أسعار الأفلام عندنا مكتوبة في الصفحة دي. مفيش «كلّمنا علشان السعر» — تعرف الرقم قبل ما تيجي.",
-      p2Title: "ثمانية أفلام من غير ضغط",
+      p2Title: "سبعة أفلام من غير ضغط",
       p2Body: "عندنا اختيارات اقتصادية واختيارات ممتازة. هنقولك الفرق ونسيبك تختار.",
       p3Title: "ضمان مكتوب",
       p3Body: "لو فيه ضمان من المصنّع، هتلاقيه مكتوب في كارت الفيلم نفسه، وده شامل الضمان ضد الاصفرار.",

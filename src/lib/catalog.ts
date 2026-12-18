@@ -30,11 +30,13 @@ export interface Film {
   selfHealing: boolean;
   nanoCeramic: boolean;
   antiYellowing: boolean;
+  /** Brand logo in `public/media/`. `null` if no image supplied. */
+  image: string | null;
   /** Extra client-supplied notes shown as bullets on the product card. */
   notes: Localized[];
 }
 
-/** The eight paint protection films, in ascending price order. */
+/** The seven paint protection films, in ascending price order. */
 export const FILMS: Film[] = [
   {
     slug: "pro-tech-5",
@@ -46,6 +48,7 @@ export const FILMS: Film[] = [
     selfHealing: true,
     nanoCeramic: true,
     antiYellowing: true,
+    image: "/media/brand-protech.png",
     notes: [
       {
         en: "5-year anti-yellowing warranty",
@@ -63,6 +66,7 @@ export const FILMS: Film[] = [
     selfHealing: true,
     nanoCeramic: true,
     antiYellowing: true,
+    image: "/media/brand-protech.png",
     notes: [],
   },
   {
@@ -72,12 +76,13 @@ export const FILMS: Film[] = [
       ar: "رويال — أمريكي / مواصفات خليجية",
     },
     origin: { en: "American — Gulf specification", ar: "أمريكي — مواصفات خليجية" },
-    warrantyYears: null,
-    priceEGP: 45000,
+    warrantyYears: 10,
+    priceEGP: 50000,
     thickness: 180,
     selfHealing: true,
     nanoCeramic: true,
     antiYellowing: true,
+    image: "/media/brand-royal.avif",
     notes: [
       {
         en: "Protection against sunlight and radiation",
@@ -95,70 +100,38 @@ export const FILMS: Film[] = [
     selfHealing: false,
     nanoCeramic: true,
     antiYellowing: false,
+    image: "/media/brand-shield-pro.jpeg",
     notes: [],
+  },
+  {
+    slug: "pro-tech-10",
+    name: { en: "Pro Tech — 10 Year", ar: "برو تك — ١٠ سنوات" },
+    origin: { en: "Made in China", ar: "صناعة صينية" },
+    warrantyYears: 10,
+    priceEGP: 60000,
+    thickness: null,
+    selfHealing: true,
+    nanoCeramic: true,
+    antiYellowing: true,
+    image: "/media/brand-protech.png",
+    notes: [
+      { en: "PCU Technology", ar: "تقنية PCU" },
+    ],
   },
   {
     slug: "shield-pro-ultra",
     name: { en: "Shield Pro — Ultra", ar: "شيلد برو — ألترا" },
     origin: { en: "American — Gulf specification", ar: "أمريكي — مواصفات خليجية" },
     warrantyYears: 10,
-    priceEGP: 60000,
+    priceEGP: 100000,
     thickness: null,
     selfHealing: true,
     nanoCeramic: true,
     antiYellowing: false,
-    notes: [],
-  },
-  {
-    slug: "dino-stek",
-    name: { en: "Dino Stek", ar: "دينو ستيك" },
-    origin: { en: "American", ar: "أمريكي" },
-    warrantyYears: 10,
-    priceEGP: 80000,
-    thickness: 180,
-    selfHealing: true,
-    nanoCeramic: true,
-    antiYellowing: true,
+    image: "/media/brand-shield-pro.jpeg",
     notes: [
-      {
-        en: "Layered film construction delivering self-healing and nano-ceramic performance",
-        ar: "تركيب طبقي يوفر خاصية الإصلاح الذاتي والنانو سيراميك",
-      },
+      { en: "PCU Technology", ar: "تقنية PCU" },
     ],
-  },
-  {
-    slug: "scotch-guard",
-    name: { en: "Scotch Guard", ar: "سكوتش جارد" },
-    origin: { en: "American", ar: "أمريكي" },
-    /**
-     * SOURCE NOTE — these three are MANUFACTURER-PUBLISHED figures for 3M
-     * Scotchgard™ Paint Protection Film Pro Series, not client-supplied
-     * numbers like the rest of this file:
-     *   - 8 mil / ~203 microns (rounded to 200 to match the catalogue's scale)
-     *   - self-healing formula
-     *   - warranty covers yellowing, so anti-yellowing holds
-     *
-     * ASSUMPTION: the client stocks the Pro Series variant. Other Scotchgard
-     * variants differ in thickness — if the client confirms a different one,
-     * correct `thickness` here.
-     *
-     * `nanoCeramic` stays FALSE deliberately. 3M Scotchgard uses a urethane
-     * clear coat, not a ceramic topcoat; 3M sells ceramic coating as a
-     * separate product applied over the film. Marking it true would be a
-     * fabricated technical claim.
-     *
-     * `warrantyYears` stays NULL deliberately. 3M's 10-year warranty is
-     * conditional on installation by a 3M Certified Installer, which has not
-     * been confirmed for this business — publishing it could promise cover
-     * the client cannot honour.
-     */
-    warrantyYears: null,
-    priceEGP: 90000,
-    thickness: 200,
-    selfHealing: true,
-    nanoCeramic: false,
-    antiYellowing: true,
-    notes: [],
   },
   {
     slug: "hexis",
@@ -170,11 +143,12 @@ export const FILMS: Film[] = [
     selfHealing: true,
     nanoCeramic: true,
     antiYellowing: true,
+    image: "/media/brand-hexis.jpeg",
     notes: [],
   },
 ];
 
-/** Thermal insulation / window film. */
+/** Thermal insulation / window film — Eagle. */
 export const THERMAL = {
   slug: "eagle-cm8060",
   name: { en: "Eagle CM8060+", ar: "إيجل CM8060+" },
@@ -183,6 +157,15 @@ export const THERMAL = {
   grade: { en: "Ceramic Plus", ar: "سيراميك بلس" },
   warrantyYears: 5,
   priceEGP: 8000,
+} as const;
+
+/** Window tint — Shield Pro. First 10-year warranty window tint in the Middle East. */
+export const WINDOW_TINT = {
+  slug: "shield-pro-tint",
+  name: { en: "Shield Pro", ar: "شيلد برو" },
+  origin: { en: "American — Gulf specification", ar: "أمريكي — مواصفات خليجية" },
+  warrantyYears: 10,
+  priceEGP: 12000,
 } as const;
 
 /** Graphene coating — no price supplied, quote-only. */
@@ -207,11 +190,11 @@ export const WASHING = {
   slug: "washing",
   withWax: {
     name: { en: "Wash + Graphene Wax", ar: "غسيل + واكس جرافين" },
-    priceEGP: 300,
+    priceEGP: 400,
   },
   withoutWax: {
     name: { en: "Wash without wax", ar: "غسيل بدون واكس" },
-    priceEGP: 200,
+    priceEGP: 300,
   },
   products: {
     exterior: {

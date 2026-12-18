@@ -7,6 +7,7 @@ import {
 } from "@/lib/catalog";
 import { getDict } from "@/lib/i18n";
 import { waInterest } from "@/lib/whatsapp";
+import { asset } from "@/lib/asset";
 import { CheckIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 import { FeaturePill, SpecRow, WhatsAppButton } from "./ui";
@@ -15,14 +16,6 @@ import { FeaturePill, SpecRow, WhatsAppButton } from "./ui";
 const MIN_THICKNESS = 160;
 const MAX_THICKNESS = 200;
 
-/**
- * Product card for a paint protection film.
- *
- * NOTE ON IMAGERY: no verified manufacturer product photography was supplied
- * for any of the eight films. Rather than pass a generic automotive photo off
- * as a named product's shot, these cards are typographic and spec-led. Drop a
- * real product image in when the client supplies one.
- */
 export function FilmCard({
   film,
   locale,
@@ -34,9 +27,6 @@ export function FilmCard({
 }) {
   const t = getDict(locale);
 
-  // Position of this film's thickness within the catalogue range.
-  // Null thickness means the client never supplied one — show no gauge rather
-  // than a bar at an invented position.
   const gauge =
     film.thickness === null
       ? null
@@ -49,6 +39,16 @@ export function FilmCard({
       className="flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-border-hi sm:p-7"
     >
       <header>
+        {film.image && (
+          <div className="mb-5 flex h-14 items-center">
+            <img
+              src={asset(film.image)}
+              alt=""
+              className="h-full max-w-[140px] object-contain"
+              loading="lazy"
+            />
+          </div>
+        )}
         <h3 className="font-display text-[21px] leading-tight font-semibold tracking-wide uppercase">
           {film.name[locale]}
         </h3>

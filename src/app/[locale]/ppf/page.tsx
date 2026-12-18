@@ -23,14 +23,14 @@ export const generateStaticParams = localeParams;
 
 const COPY = {
   en: {
-    title: "Paint Protection Film — Eight Options, Prices Published",
+    title: "Paint Protection Film — Seven Options, Prices Published",
     description:
-      "Pro Tech 5 & 7 Year, Royal, Shield Pro Prime & Ultra, Dino Stek, Scotch Guard and Hexis paint protection film fitted in Dokki and Nasr City. Published prices from 32,000 EGP.",
+      "Pro Tech 5, 7 & 10 Year, Royal, Shield Pro Prime & Ultra and Hexis paint protection film fitted in Dokki and Nasr City. Published prices from 32,000 EGP.",
   },
   ar: {
-    title: "أفلام حماية الطلاء — ثمانية اختيارات بأسعار معلنة",
+    title: "أفلام حماية الطلاء — سبعة اختيارات بأسعار معلنة",
     description:
-      "أفلام حماية الطلاء برو تك ٥ و٧ سنوات ورويال وشيلد برو برايم وألترا ودينو ستيك وسكوتش جارد وهيكسيس، تركيب في الدقي ومدينة نصر. أسعار معلنة تبدأ من ٣٢٬٠٠٠ ج.م.",
+      "أفلام حماية الطلاء برو تك ٥ و٧ و١٠ سنوات ورويال وشيلد برو برايم وألترا وهيكسيس، تركيب في الدقي ومدينة نصر. أسعار معلنة تبدأ من ٣٢٬٠٠٠ ج.م.",
   },
 } as const;
 

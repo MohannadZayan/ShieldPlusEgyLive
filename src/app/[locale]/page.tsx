@@ -42,7 +42,7 @@ export default async function HomePage({
       icon: <ShieldIcon size={26} />,
       title: t.nav.ppf,
       desc: t.services.ppfDesc,
-      meta: `${t.common.from} ${formatPrice(30000, locale)}`,
+      meta: `${t.common.from} ${formatPrice(32000, locale)}`,
       segment: "ppf",
     },
     {
